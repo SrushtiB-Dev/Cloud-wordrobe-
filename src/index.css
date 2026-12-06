@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #FAF7F2;
+    color: #1B3B2B;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.35s ease-out both;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-medium tracking-wide text-ivory transition-all duration-300 hover:bg-forest-dark hover:shadow-editorial active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest/25 bg-white/70 px-6 py-3 text-sm font-medium tracking-wide text-forest transition-all duration-300 hover:border-forest hover:bg-forest/5 active:scale-[0.99];
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-champagne px-6 py-3 text-sm font-medium tracking-wide text-forest-dark transition-all duration-300 hover:bg-champagne-light hover:shadow-editorial active:scale-[0.99];
+  }
+  .input-editorial {
+    @apply w-full rounded-xl border border-forest/15 bg-white/90 px-4 py-3 text-sm text-forest placeholder:text-forest/40 focus:border-champagne focus:bg-white focus:outline-none focus:ring-2 focus:ring-champagne/25 transition-all;
+  }
+  .card-editorial {
+    @apply rounded-2xl border border-forest/10 bg-white/85 backdrop-blur-sm shadow-card transition-shadow duration-300;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.26em] text-champagne-dark;
+  }
+}
